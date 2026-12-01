@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hera-anns"
+version = "1.0.0"
+description = "HERA: Hybrid Ellipsoid-Routed and Adaptive Spectral Bit-Plane Quantization for GPU-Native Approximate Nearest Neighbor Search"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.24.0",
+    "ninja>=1.11.0",
+]
+
+[project.optional-dependencies]
+hdf5 = ["h5py>=3.9.0"]
+
+[tool.setuptools.packages.find]
+include = ["hera*"]
+
+[tool.setuptools.package-data]
+hera = ["csrc/*.cu"]
